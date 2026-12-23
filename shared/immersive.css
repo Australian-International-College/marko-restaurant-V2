@@ -170,7 +170,7 @@ body.immersive{--im-ink:#122d3a;--im-accent:#d9bb80;--im-pale:#edf2f5;--im-paper
   .im-service-mobile-label { display: inline; }
 }
 @media (max-width:700px) {
-  .im-experiences nav { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 3px; }
+  .im-experiences nav { grid-template-columns: min-content repeat(4,minmax(0,1fr)); gap: 3px; }
   .immersive .im-experiences { padding-inline: 12px; }
   .im-experiences .im-family span { display: inline; }
   .immersive .im-service { padding-inline: 2px; font-size: 14px; }
@@ -182,6 +182,14 @@ body.immersive{--im-ink:#122d3a;--im-accent:#d9bb80;--im-pale:#edf2f5;--im-paper
 }
 @media (max-width:360px) {
   .immersive .im-service { font-size: 13px; }
+}
+
+/* Keep the longer restaurant name on one line on tablets. */
+@media (min-width:701px) and (max-width:940px) {
+  .im-experiences .im-service small { display: none; }
+}
+@media (min-width:701px) and (max-width:800px) {
+  .im-experiences .im-service img { display: none; }
 }
 
 /* Open the welcome page directly on the service choices. */
