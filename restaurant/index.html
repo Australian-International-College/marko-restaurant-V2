@@ -7,90 +7,7 @@
 
 
 
-  <style>
-    :root{
-      --blue:#063f8f;
-      --blue2:#0b63ce;
-      --navy:#071b3a;
-      --black:#111317;
-      --gold:#c9a24d;
-      --white:#ffffff;
-      --light:#f5f8fc;
-      --soft-blue:#eaf2ff;
-      --muted:#5d6675;
-      --line:#dde5f0;
-      --card:#ffffff;
-      --shadow:0 18px 48px rgba(7,27,58,.12);
-    }
-    *{box-sizing:border-box} html{scroll-behavior:smooth}
-    body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--black);background:var(--white);line-height:1.65}
-    a{color:inherit;text-decoration:none} img{max-width:100%;display:block}.wrap{width:min(1180px,92vw);margin:auto}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;border-radius:4px;padding:13px 22px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.88rem;transition:.2s ease;border:1px solid transparent;cursor:pointer}
-    .btn.primary{background:var(--blue);color:white;box-shadow:0 12px 28px rgba(6,63,143,.22)}.btn.primary:hover{background:var(--blue2);transform:translateY(-1px)}
-    .btn.dark{background:var(--black);color:white}.btn.ghost{background:white;color:var(--blue);border-color:var(--blue)}.btn.ghost:hover{background:var(--soft-blue)}
-    .pill{display:inline-flex;border-left:4px solid var(--gold);background:var(--soft-blue);padding:7px 12px;color:var(--blue);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.16em}
-    .site-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-    .nav{display:flex;align-items:center;justify-content:space-between;min-height:78px}.brand{display:flex;align-items:center;gap:12px;font-weight:900}.logo-mark{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:white;font-family:'Playfair Display',serif;font-size:25px;border:3px solid var(--gold)}.brand span:last-child{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--navy)}
-    .nav-links{display:flex;align-items:center;gap:24px;font-weight:800;color:var(--black);font-size:.92rem}.nav-links a:hover{color:var(--blue)}
-    .hero{background:linear-gradient(180deg,#fff 0%,#f7faff 100%);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-    .hero:before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;background:radial-gradient(circle,var(--soft-blue),transparent 70%)}
-    .hero-grid{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;gap:58px;align-items:center;min-height:690px;padding:70px 0}.hero h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,7.5vw,6.4rem);line-height:.96;margin:18px 0;color:var(--navy);letter-spacing:-.04em}.hero h1 em{display:block;color:var(--blue);font-style:normal}.hero p{max-width:610px;color:var(--muted);font-size:1.08rem}.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}.hero-photo{border-radius:10px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:white}.hero-photo img{width:100%;height:560px;object-fit:cover}.hero-caption{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:18px 20px;background:#fff}.hero-caption strong{color:var(--navy)}.hero-caption span{color:var(--gold);font-weight:800}
-    section{padding:84px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:26px;margin-bottom:34px}.section-head h2{font-family:'Playfair Display',serif;font-size:clamp(2.1rem,4.8vw,4rem);line-height:1;margin:12px 0 0;color:var(--navy)}.section-head p{max-width:560px;color:var(--muted);margin:0}
-    .booking-strip{margin-top:-48px;position:relative;z-index:5}.booking-card{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:10px;padding:28px;box-shadow:var(--shadow)}.booking-card h2{font-family:'Playfair Display',serif;margin:0 0 4px;font-size:2rem;color:var(--navy)}.booking-card p{margin:0;color:var(--muted)}
-    .hours-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:28px}.hours-box,.quote-box,.contact-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:34px;box-shadow:0 12px 34px rgba(7,27,58,.07)}.hours-box strong{font-size:1.28rem;color:var(--navy)}
-    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.dish{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 12px 35px rgba(7,27,58,.08)}.dish-img{height:250px;overflow:hidden;background:var(--light)}.dish-img img{width:100%;height:100%;object-fit:cover;transition:.3s ease}.dish:hover .dish-img img{transform:scale(1.04)}.dish-body{padding:24px}.dish h3{font-family:'Playfair Display',serif;font-size:1.5rem;margin:0 0 8px;color:var(--navy)}.dish p{color:var(--muted);margin:0}
-    .quote{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;text-align:center}.quote h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,4rem);line-height:1.1;margin:0 auto;max-width:900px}.quote .gold{color:#f3d58b}
-    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.gallery-item{aspect-ratio:1/1;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--light);position:relative}.gallery-item img{width:100%;height:100%;object-fit:cover;transition:.25s ease}.gallery-item:hover img{transform:scale(1.05)}.gallery-item:before{content:attr(data-name);position:absolute;left:10px;right:10px;bottom:10px;z-index:2;background:rgba(7,27,58,.82);color:white;border-left:4px solid var(--gold);padding:7px 10px;font-size:.78rem;font-weight:800}
-    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}.contact-box h3{font-family:'Playfair Display',serif;font-size:2rem;margin:0 0 10px;color:var(--navy)}footer{background:var(--black);color:#d8dee8;padding:32px 0}.footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.mobile-book{display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:60}.mobile-book .btn{width:100%;box-shadow:0 18px 40px rgba(0,0,0,.28)}
-
-    .experience-box{min-height:100%;display:flex;flex-direction:column}
-    .showcase-slider{position:relative;margin-top:24px;border-radius:10px;overflow:hidden;border:1px solid var(--line);height:310px;background:var(--light);box-shadow:0 12px 28px rgba(7,27,58,.08)}
-    .showcase-slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:markoFade 20s infinite}
-    .showcase-slider img:nth-child(1){animation-delay:0s}
-    .showcase-slider img:nth-child(2){animation-delay:5s}
-    .showcase-slider img:nth-child(3){animation-delay:10s}
-    .showcase-slider img:nth-child(4){animation-delay:15s}
-    @keyframes markoFade{0%{opacity:0}8%{opacity:1}25%{opacity:1}33%{opacity:0}100%{opacity:0}}
-
-    @media(max-width:900px){.nav-links a:not(.book){display:none}.hero-grid,.hours-grid,.contact-grid{grid-template-columns:1fr}.hero-grid{min-height:auto;padding:48px 0 92px}.hero-photo img{height:420px}.booking-card{grid-template-columns:1fr}.menu-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.mobile-book{display:block}body{padding-bottom:78px}.section-head{display:block}}
-    @media(max-width:700px){.showcase-slider{height:240px}}
-    @media(max-width:520px){.hero h1{font-size:3.2rem}.brand span:last-child{font-size:1.05rem}.booking-card,.hours-box,.quote-box,.contact-box{padding:22px}.gallery{gap:10px}.nav{min-height:66px}.hero-photo img{height:320px}}
-
-    .brand-logo{height:58px;width:auto;max-width:150px;object-fit:contain;display:block}
-    .social-links{display:flex;align-items:center;gap:10px}
-    .social-icon{width:44px;height:44px;border-radius:6px;background:var(--blue);color:white;display:grid;place-items:center;border:1px solid var(--blue);transition:.2s ease}
-    .social-icon:hover{background:var(--blue2);transform:translateY(-1px)}
-    .social-icon svg{width:24px;height:24px;display:block;fill:currentColor}
-    .gallery-more{display:flex;justify-content:center;margin-top:36px}
-    @media(max-width:520px){.brand-logo{height:48px;max-width:128px}.social-icon{width:40px;height:40px}}
-
-    .function-room-section{background:var(--white);border-top:1px solid var(--line)}
-    .function-room-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch}
-    .function-room-main{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 12px 34px rgba(7,27,58,.07)}
-    .function-room-main img{width:100%;height:100%;min-height:520px;object-fit:cover}
-    .function-room-copy{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:34px;box-shadow:0 12px 34px rgba(7,27,58,.07)}
-    .function-room-copy h2{font-family:'Playfair Display',serif;font-size:clamp(2.3rem,5vw,4rem);line-height:1;margin:18px 0;color:var(--navy)}
-    .function-room-copy p{color:var(--muted);margin:0 0 18px}
-    .function-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 28px;padding:0;list-style:none}
-    .function-list li{border:1px solid var(--line);border-left:4px solid var(--gold);background:var(--soft-blue);border-radius:6px;padding:10px 12px;color:var(--navy);font-weight:800;font-size:.9rem}
-    .function-tour{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:0;margin-top:28px;background:#edf2f5;border-radius:10px;overflow:hidden}
-    .function-tour>a{display:block;height:100%}
-    .function-tour img{width:100%;height:100%;min-height:340px;object-fit:cover}
-    .function-tour-copy{padding:38px 40px}
-    .function-tour h3{color:var(--navy);margin:18px 0 12px}
-    .function-tour p{color:var(--muted);margin:0 0 24px}
-    @media(max-width:900px){.function-tour{grid-template-columns:1fr}.function-tour img{height:auto;min-height:0;aspect-ratio:3/2}.function-tour-copy{padding:28px 26px 32px}}
-    .function-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
-    .function-gallery img{width:100%;height:210px;object-fit:cover;border-radius:10px;border:1px solid var(--line);box-shadow:0 10px 26px rgba(7,27,58,.06)}
-    @media(max-width:900px){.function-room-layout{grid-template-columns:1fr}.function-gallery{grid-template-columns:repeat(2,1fr)}.function-room-main img{min-height:360px}}
-    @media(max-width:520px){.function-list{grid-template-columns:1fr}.function-gallery img{height:170px}}
-
-  </style>
-<link rel="stylesheet" href="services.css?v=4aea45080f">
-<link rel="stylesheet" href="visit.css?v=3ba8f4d3e3">
-<link rel="stylesheet" href="rooftop/teaser.css?v=1">
-<script src="services.js?v=0e06fd3322" defer></script>
-
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600&amp;family=Chonburi&amp;display=swap">
 <link rel="stylesheet" href="../shared/immersive.css?v=20261223-restaurant-label-1"><script src="../shared/immersive.js?v=20261119-repair-1" defer></script>
 <link rel="canonical" href="https://markorestaurant.com.au/restaurant/">
 <meta property="og:type" content="website">
@@ -104,131 +21,124 @@
 <link rel="icon" href="../shared/restaurant-logo.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "@id": "https://markorestaurant.com.au/restaurant/#restaurant", "name": "Marko’s Restaurant", "description": "Authentic Thai street food in Darlinghurst, Sydney, serving breakfast, lunch and dinner daily.", "url": "https://markorestaurant.com.au/restaurant/", "logo": "https://markorestaurant.com.au/shared/restaurant-logo.jpg", "image": ["https://markorestaurant.com.au/restaurant/images/Marko-Grilled-Chicken.jpg", "https://markorestaurant.com.au/restaurant/images/markos-hyde-park-plaza-exterior.jpg", "https://markorestaurant.com.au/restaurant/service-images/dining-room.jpg"], "telephone": "+61 2 9331 8325", "address": {"@type": "PostalAddress", "streetAddress": "Ground floor, Sydney Hyde Park Plaza Hotel, 38 College Street", "addressLocality": "Darlinghurst", "addressRegion": "NSW", "postalCode": "2010", "addressCountry": "AU"}, "hasMap": "https://www.google.com/maps/search/?api=1&query=38+College+Street+Darlinghurst+NSW+2010", "servesCuisine": ["Thai", "Thai street food"], "acceptsReservations": true, "hasMenu": "https://markorestaurant.com.au/restaurant/Full%20Menu%202026.pdf", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "07:00", "closes": "15:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "17:00", "closes": "22:00"}], "sameAs": ["https://www.facebook.com/MarkoSydney", "https://www.instagram.com/marko_restaurant/"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Marko’s", "item": "https://markorestaurant.com.au/"}, {"@type": "ListItem", "position": 2, "name": "Restaurant", "item": "https://markorestaurant.com.au/restaurant/"}]}</script>
-<link rel="stylesheet" href="immersive-walk.css?v=20261224-1">
-</head><body id="top" class="mk-restaurant-page immersive im-restaurant"><a class="im-skip" href="#main">Skip to content</a>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mk-live')</script><link rel="stylesheet" href="../shared/glam.css?v=20261230-1"><link rel="stylesheet" href="restaurant.css?v=20261230-1">
+</head><body id="top" class="immersive mk-glam mk-rest"><a class="im-skip" href="#main">Skip to content</a>
 <div class="im-experiences"><a class="im-family" href="../">Marko’s<span>DARLINGHURST · SYDNEY</span></a><nav aria-label="Choose your Marko’s experience"><a href="../restaurant/" class="im-service im-service-restaurant" aria-current="page" aria-label="Restaurant"><img src="../shared/restaurant-logo.jpg" width="26" height="26" alt=""><span class="im-service-label">Restaurant</span><span class="im-service-mobile-label" aria-hidden="true">Marko’s Restaurant</span></a><a href="../hot-pot/" class="im-service im-service-hotpot" aria-label="Zaab Hot Pot"><img src="../shared/hot-pot-logo.svg" width="26" height="26" alt=""><span class="im-service-label">Zaab Hot Pot</span><span class="im-service-mobile-label" aria-hidden="true">Hot Pot</span><small>SOON</small></a><a href="../arai-waan-waan/" class="im-service im-service-dessert" aria-label="Arai Waan Waan"><img src="../shared/dessert-logo.svg" width="26" height="26" alt=""><span class="im-service-label">Arai Waan Waan</span><span class="im-service-mobile-label" aria-hidden="true">Desserts</span><small>SOON</small></a><a href="../15f-rooftop/" class="im-service im-service-rooftop" aria-label="15F Rooftop"><img src="../shared/rooftop-logo.svg" width="26" height="26" alt=""><span class="im-service-label">15F Rooftop</span><span class="im-service-mobile-label" aria-hidden="true">15F Rooftop</span><small>SOON</small></a><a href="https://massagecentre.com.au/" class="im-service im-service-massage" target="_blank" rel="noopener noreferrer" aria-label="Massage Centre (opens in a new tab)"><img src="../shared/massage-centre-logo.png" width="26" height="26" alt=""><span class="im-service-label">Massage Centre</span><span class="im-service-mobile-label" aria-hidden="true">Massage</span></a></nav></div>
-<header class="im-header"><a class="im-brand" href="#top"><img class="im-brand-logo" src="../shared/restaurant-logo.jpg" width="56" height="56" alt=""><span><small>MARKO’S · DARLINGHURST</small>Marko’s Restaurant</span></a><button class="im-menu-toggle" type="button" aria-controls="im-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button><nav class="im-navigation" id="im-navigation" aria-label="Page navigation"><a href="#menu">Menu</a><a href="floor-plan/">Floor plan</a><a href="#function-room">Functions</a><a href="../restaurant/catering/">Catering</a><a href="../restaurant/group-tours/">Group tours</a><a class="im-header-cta" href="#contact">Book a table</a></nav><div class="im-restaurant-header-details" aria-label="Opening hours, phone and Marko’s Wheel"><p>Daily: <span>7am–3pm &amp; 5pm–10pm</span></p><a href="tel:+61293318325" aria-label="Call Marko’s on 02 9331 8325">02 9331 8325</a><a class="im-header-wheel" href="wheel-of-meal/#wheel-builder">Spin Marko’s Wheel</a></div></header><main id="main">
+<header class="im-header"><a class="im-brand" href="#top"><img class="im-brand-logo" src="../shared/restaurant-logo.jpg" width="56" height="56" alt=""><span>Marko’s Restaurant</span></a><button class="im-menu-toggle" type="button" aria-controls="im-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button><nav class="im-navigation" id="im-navigation" aria-label="Page navigation"><a href="#menu">Menu</a><a href="floor-plan/">Floor plan</a><a href="#function-room">Functions</a><a href="../restaurant/catering/">Catering</a><a href="../restaurant/group-tours/">Group tours</a><a href="wheel-of-meal/#wheel-builder">Marko’s Wheel</a><a class="im-header-cta" href="#table-booking">Book a table</a></nav></header><main id="main">
 
+<section class="mk-hero mk-edge" aria-labelledby="im-title"><div class="mk-stage">
+  <div class="mk-scene mk-scene-dish"><div class="mk-food"><img class="is-on" src="images/King Pranws Pad Thai.jpg" width="1600" height="1066" alt="King prawn pad Thai with lime" fetchpriority="high"><span class="mk-steam" aria-hidden="true"><i></i><i></i><i></i></span></div></div>
+  <div class="mk-ring" aria-hidden="true"><i></i></div>
+  <div class="mk-scene"><img src="images/function-room/gu-20489.jpg" width="1600" height="867" alt="Seven Thai dishes in blue and white bowls, seen from above" fetchpriority="low"></div>
+  <div class="mk-ring" aria-hidden="true"><i></i></div>
+  <div class="mk-scene"><img src="service-images/event-14.jpg" srcset="service-images/event-14.jpg 1600w, images/function-room/gu-20238.jpg 2048w" sizes="100vw" width="1600" height="1066" alt="Four friends raising their glasses over a table of Thai dishes at Marko’s" fetchpriority="low"></div>
+  <div class="mk-ring" aria-hidden="true"><i></i></div>
+  <div class="mk-shade" aria-hidden="true"></div>
+  <div class="mk-front">
+    <p class="mk-place">Thai street food in Darlinghurst</p>
+    <h1 id="im-title">Familiar flavours. <em class="mk-foil">Good company.</em></h1>
+    <p class="mk-lede">A little taste of Thailand. A table full of good things. Come together at Marko’s.</p>
+    <div class="im-actions"><a class="im-button" href="#table-booking">Book a table</a><a class="im-button im-button-outline" href="#menu">Explore the menu</a></div>
+    <p class="mk-facts">Open daily, 7am–3pm and 5pm–10pm. Call <a href="tel:+61293318325">02 9331 8325</a></p>
+    <div class="mk-picks" role="group" aria-label="Choose the dish on the plate">
+      <button type="button" aria-pressed="true" aria-label="King Prawn Pad Thai"><img src="images/King Pranws Pad Thai.jpg" alt=""></button>
+      <button type="button" aria-pressed="false" aria-label="Marko’s Grilled Chicken"><img src="images/Marko-Grilled-Chicken.jpg" alt="" loading="lazy"></button>
+      <button type="button" aria-pressed="false" aria-label="Tom Yum King Prawn"><img src="images/tom yum kingpranws6.jpg" alt="" loading="lazy"></button>
+      <button type="button" aria-pressed="false" aria-label="Green Curry"><img src="images/Green Curry.jpg" alt="" loading="lazy"></button>
+      <p>King Prawn Pad Thai</p>
+    </div>
+    <button class="mk-cue" type="button"><span>Come inside</span></button>
+  </div>
+  <div class="mk-line" aria-hidden="true"><small>King Prawn Pad Thai</small><p>A little taste of Thailand.</p></div>
+  <div class="mk-line" aria-hidden="true"><p>A table full of good things.</p></div>
+  <div class="mk-line mk-arrive"><p aria-hidden="true">Come together at Marko’s.</p><div class="im-actions"><a class="im-button" href="#table-booking">Book a table</a><a class="im-button im-button-outline" href="floor-plan/#walk" data-walk>Walk around in 3D</a></div></div>
+</div></section>
 
+<section class="mk-book" id="table-booking" aria-labelledby="book-title"><div class="wrap">
+  <div class="mk-photo"><img src="service-images/event-17.jpg" width="1600" height="1066" alt="Marko’s dining room with tables set for guests" loading="lazy" decoding="async"></div>
+  <div id="hours">
+    <h2 id="book-title">Book a table</h2>
+    <dl class="mk-hours"><dt>Monday – Sunday</dt><dd>7:00 AM – 3:00 PM<br>5:00 PM – 10:00 PM</dd></dl>
+    <p>We serve breakfast, lunch and dinner every day. Send us an email with your date, time and number of guests, and our team will confirm your table.</p>
+    <div class="im-actions"><a class="im-button" href="mailto:arthawut.l@australian.co.th?subject=Table%20Booking%20Enquiry">Email us to book</a><a class="im-button im-button-dark-outline" href="tel:+61293318325">Call 02 9331 8325</a></div>
+  </div>
+</div></section>
 
+<section class="mk-menu" id="menu" aria-labelledby="menu-title"><div class="wrap">
+  <div class="mk-head"><h2 id="menu-title">Dish of the day menu</h2></div>
+  <div class="mk-dishes">
+    <article><div class="mk-photo"><img src="images/Boat-Noodle-Soup.jpg" width="1600" height="1200" alt="Boat noodle soup" loading="lazy" decoding="async"></div><h3>Boat Noodle Soup</h3><p>Thai traditional noodle soup with a choice of noodles in dark broth with meat ball, pork liver, Chinese broccoli, beansprout, coriander and fried garlic.</p></article>
+    <article><div class="mk-photo"><img src="images/Marko-Grilled-Chicken.jpg" width="1600" height="1200" alt="Marko’s grilled chicken" loading="lazy" decoding="async"></div><h3>Marko’s Grilled Chicken</h3><p>Marko’s recipe marinated free range chicken with secret homemade sauce and Thai herbs, served with homemade sweet chilli sauce.</p></article>
+    <article><div class="mk-photo"><img src="images/King Pranws Pad Thai.jpg" width="1600" height="1066" alt="King prawn pad Thai" loading="lazy" decoding="async"></div><h3>King Prawn Pad Thai</h3><p>A classic Thai favourite with noodles, prawns, lime, chilli, bean sprouts and crushed peanuts.</p></article>
+  </div>
+  <div class="mk-menus"><a class="im-button im-button-dark-outline" href="Breakfast-menu.pdf" target="_blank">View our breakfast menu</a><a class="im-button im-button-dark-outline" href="Lunch-Special.pdf" target="_blank">View our lunch menu</a><a class="im-button im-button-dark-outline" href="Full Menu 2026.pdf" target="_blank">View our dinner menu</a></div>
+</div></section>
 
-    <section class="im-hero im-hero-restaurant" aria-labelledby="im-title"><img class="im-hero-image" src="../restaurant/images/Marko-Grilled-Chicken.jpg" alt="Marko’s grilled chicken with vegetables and dipping sauce" fetchpriority="high"><div class="im-hero-shade" aria-hidden="true"></div><div class="im-hero-content"><p class="im-eyebrow">THAI STREET FOOD · DARLINGHURST</p><h1 id="im-title">Familiar flavours.<br><em>Good company.</em></h1><p class="im-hero-intro">A little taste of Thailand. A table full of good things. Come together at Marko’s.</p><div class="im-actions"><a class="im-button" href="#menu">Explore the menu</a><a class="im-button im-button-outline" href="#contact">Book a table</a><a class="im-button im-button-outline" href="wheel-of-meal/#wheel-builder">Spin Marko’s Wheel</a></div></div><div class="im-hero-bottom"><a class="im-scroll" href="#menu"><span aria-hidden="true"></span>Keep exploring</a><p>GOOD FOOD. GOOD COMPANY.</p></div></section>
-    <div class="wrap booking-strip" id="table-booking"><div class="booking-card"><div><h2>Reserve your table by email</h2><p>Open daily from 7:00 AM to 3:00 PM and 5:00 PM to 10:00 PM. Send us an email with your date, time and number of guests, and our team will confirm your table.</p></div><a class="btn primary" href="mailto:arthawut.l@australian.co.th?subject=Table%20Booking%20Enquiry">Send Email</a></div></div>
-    <section id="hours"><div class="wrap hours-grid"><div class="hours-box"><span class="pill">Opening Hours</span><h2 style="font-family:'Playfair Display',serif;font-size:3rem;line-height:1;margin:18px 0 8px;color:var(--navy)">Monday – Sunday</h2><strong>7:00 AM – 3:00 PM</strong><br><strong>5:00 PM – 10:00 PM</strong><p style="color:var(--muted)">Breakfast, lunch and dinner service available daily.</p><div style="height:1px;background:var(--line);margin:26px 0"></div><span class="pill">Reservations</span><h2 style="font-family:'Playfair Display',serif;font-size:2.45rem;line-height:1;margin:18px 0 10px;color:var(--navy)">Book a Table</h2><p style="color:var(--muted)">To reserve a table, please email <a href="mailto:arthawut.l@australian.co.th" style="color:var(--blue);font-weight:700">arthawut.l@australian.co.th</a> or call us on <a href="tel:+61293318325" style="color:var(--blue);font-weight:700">+61 2 9331 8325</a>.</p><a class="btn dark" href="mailto:arthawut.l@australian.co.th?subject=Table%20Booking%20Enquiry">Email Us</a></div><div class="quote-box experience-box"><span class="pill">Experience Marko's</span><h2 style="font-family:'Playfair Display',serif;font-size:3rem;line-height:1;margin:18px 0;color:var(--navy)">Flavours, atmosphere and moments to share</h2><div class="showcase-slider" aria-label="Marko's restaurant photo slideshow"><img src="images/Boat-Noodle-Soup.jpg" alt="Boat noodle soup" loading="lazy" decoding="async"><img src="images/Marko-Grilled-Chicken.jpg" alt="Marko's grilled chicken" loading="lazy" decoding="async"><img src="images/King Pranws Pad Thai.jpg" alt="King Pranws Pad Thai" loading="lazy" decoding="async"><img src="images/Marko’s X.O. Fried Rice.jpg" alt="Marko’s X.O. Fried Rice" loading="lazy" decoding="async"></div></div></div></section>
-    <section id="menu"><div class="wrap"><div class="section-head"><div><span class="pill">Favourite Menu</span><h2>Dish of The Day Menu</h2></div><p></p></div><div class="menu-grid">
-      <article class="dish"><div class="dish-img"><img src="images/Boat-Noodle-Soup.jpg" alt="Boat Noodle Soup" loading="lazy" decoding="async"></div><div class="dish-body"><h3>Boat Noodle Soup</h3><p>Thai traditional noodle soup with a choice of noodles in dark broth with meat ball, pork liver, Chinese broccoli, beansprout, coriander and fried garlic.</p></div></article>
-      <article class="dish"><div class="dish-img"><img src="images/Marko-Grilled-Chicken.jpg" alt="Marko’s Grilled Chicken" loading="lazy" decoding="async"></div><div class="dish-body"><h3>Marko’s Grilled Chicken</h3><p>Marko’s recipe marinated free range chicken with secret homemade sauce and Thai herbs, served with homemade sweet chilli sauce.</p></div></article>
-      <article class="dish"><div class="dish-img"><img src="images/King Pranws Pad Thai.jpg" alt="King Pranws Pad Thai" loading="lazy" decoding="async"></div><div class="dish-body"><h3>King Pranws Pad Thai</h3><p>A classic Thai favourite with noodles, prawns, lime, chilli, bean sprouts and crushed peanuts.</p></div></article>
-    </div><div class="hero-actions" style="justify-content:center;margin-top:34px"><a class="btn ghost" href="Breakfast-menu.pdf" target="_blank">View our breakfast menu</a><a class="btn ghost" href="Lunch-Special.pdf" target="_blank">View our lunch menu</a><a class="btn ghost" href="Full Menu 2026.pdf" target="_blank">View our dinner menu</a></div></div></section>
-    <section id="wheel-of-meal" style="background:#f7f3eb;border-top:1px solid var(--line)"><div class="wrap"><div class="booking-card" style="border-top-color:#b99250"><div><span class="pill">A little spin. A lot of flavour.</span><h2 style="margin-top:16px">Can’t decide? Let the wheel choose.</h2><p>Spin all 52 Marko’s main dishes, or add your own choices and make the wheel yours.</p></div><a class="btn primary" href="wheel-of-meal/#wheel-builder">Spin Marko’s Wheel</a></div></div></section>
-    <section class="quote"><div class="wrap"><h2>“Inspired by the heart of <span class="gold">Thai authentic food</span>. Built on the principle that food tastes better when shared.”</h2></div></section>
-    <section id="gallery"><div class="wrap"><div class="section-head"><div><span class="pill">Food Gallery</span><h2>Fresh, colourful and made to share</h2></div><p></p></div><div class="gallery">
-      <div class="gallery-item" data-name="Pla Sam Rod"><img src="images/Pla Sam Rod.jpg" alt="Pla Sam Rod" loading="lazy" decoding="async"></div>
-      <div class="gallery-item" data-name="Boat Noodle Soup"><img src="images/Boat-Noodle-Soup.jpg" alt="Boat noodle soup" loading="lazy" decoding="async"></div>
-      <div class="gallery-item" data-name="King Pranws Pad Thai"><img src="images/King Pranws Pad Thai.jpg" alt="King Pranws Pad Thai" loading="lazy" decoding="async"></div>
-      <div class="gallery-item" data-name="Green Curry"><img src="images/Green Curry.jpg" alt="Green Curry" loading="lazy" decoding="async"></div>
-      <div class="gallery-item" data-name="Marko’s X.O. Fried Rice"><img src="images/Marko’s X.O. Fried Rice.jpg" alt="Marko’s X.O. Fried Rice" loading="lazy" decoding="async"></div>
-      <div class="gallery-item" data-name="Tom Yum King Pranws"><img src="images/tom yum kingpranws6.jpg" alt="Tom Yum King Pranws" loading="lazy" decoding="async"></div>
-      <div class="gallery-item" data-name="Green Mango Salad with Deep Fried Barramundi Fish Fillet"><img src="images/Green Mango Salad with Deep Fried Barramundi Fish Fillet.jpg" alt="Green Mango Salad with Deep Fried Barramundi Fish Fillet" loading="lazy" decoding="async"></div>
-      <div class="gallery-item" data-name="Cashew Nut Sauce"><img src="images/Cashew Nut Sauce.jpg" alt="Cashew Nut Sauce" loading="lazy" decoding="async"></div>
-    </div><div class="gallery-more"><a class="btn ghost" href="Full Menu 2026.pdf" target="_blank">More Photos</a></div></div></section>
-<section class="mk-services-showcase" id="more-at-markos"><div class="wrap"><div class="section-head"><div><span class="pill">More at Marko’s</span><h2>Bring your people.<br>We’ll bring the flavour.</h2></div><p>From special occasions to a shared meal on your Sydney itinerary, let’s make a plan together.</p></div><div class="mk-services-cards"><a href="catering/"><img src="service-images/pad-thai.jpg" width="1000" height="750" alt="King prawn pad Thai at Marko’s" loading="lazy"><div><span>CATERING &amp; OCCASIONS</span><h3>Good food.<br>Great gatherings.</h3><p>Thai flavours for office events, celebrations and the people you bring together.</p><strong>Explore Catering ↗</strong></div></a><a href="group-tours/"><img src="service-images/dining-room.jpg" width="1000" height="750" alt="Marko’s dining room prepared for group dining" loading="lazy"><div><span>GROUP TOUR DINING</span><h3>A Sydney stop.<br>A table together.</h3><p>Make Marko’s part of your group’s Sydney day with a Thai meal in Darlinghurst.</p><strong>Explore Group Tours ↗</strong></div></a></div><a class="mk-rooftop-teaser" href="../15f-rooftop/"><div><span class="roof-teaser-eyebrow">15F ROOFTOP · COMING SOON</span><h3>A little closer<br>to the sky.</h3><p>Drinks, shared snacks and private celebrations. Explore our new rooftop lounge and proposed packages from A$69 per person.</p><strong>Discover Marko’s 15F Rooftop ↗</strong></div><img src="../15f-rooftop/assets/rooftop-social.jpg" width="1672" height="941" alt="Rooftop cocktail gathering styling concept" loading="lazy"></a></div></section>
-    <section id="function-room" class="function-room-section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <span class="pill">Function Room</span>
-            <h2>Private events, parties and group bookings</h2>
-          </div>
-          <p>Marko’s Restaurant offers a flexible function space for celebrations, meetings and private dining with Thai catering options.</p>
-        </div>
+<section class="mk-wheel" id="wheel-of-meal" aria-labelledby="wheel-title"><div class="wrap">
+  <div class="mk-disc" aria-hidden="true"></div>
+  <div><h2 id="wheel-title">Can’t decide? Let the wheel choose.</h2><p>Spin all 52 Marko’s main dishes, or add your own choices and make the wheel yours.</p></div>
+  <a class="im-button" href="wheel-of-meal/#wheel-builder">Spin Marko’s Wheel</a>
+</div></section>
 
-        <div class="function-room-layout">
-          <div class="function-room-main">
-            <img src="images/function-room/gu-20229.jpg" alt="Marko's Restaurant function room set for dining" loading="lazy" decoding="async">
-          </div>
+<section id="gallery" aria-labelledby="gallery-title"><div class="wrap">
+  <div class="mk-head"><h2 id="gallery-title">Fresh, colourful and made to share</h2><p>Tap a photo to see it bigger.</p></div>
+  <div class="gallery">
+    <figure class="gallery-item"><div class="mk-photo"><img src="images/Pla Sam Rod.jpg" alt="Pla Sam Rod" loading="lazy" decoding="async"></div><figcaption>Pla Sam Rod</figcaption></figure>
+    <figure class="gallery-item"><div class="mk-photo"><img src="images/Boat-Noodle-Soup.jpg" alt="Boat Noodle Soup" loading="lazy" decoding="async"></div><figcaption>Boat Noodle Soup</figcaption></figure>
+    <figure class="gallery-item"><div class="mk-photo"><img src="images/King Pranws Pad Thai.jpg" alt="King Prawn Pad Thai" loading="lazy" decoding="async"></div><figcaption>King Prawn Pad Thai</figcaption></figure>
+    <figure class="gallery-item"><div class="mk-photo"><img src="images/Green Curry.jpg" alt="Green Curry" loading="lazy" decoding="async"></div><figcaption>Green Curry</figcaption></figure>
+    <figure class="gallery-item"><div class="mk-photo"><img src="images/Marko’s X.O. Fried Rice.jpg" alt="Marko’s X.O. Fried Rice" loading="lazy" decoding="async"></div><figcaption>Marko’s X.O. Fried Rice</figcaption></figure>
+    <figure class="gallery-item"><div class="mk-photo"><img src="images/tom yum kingpranws6.jpg" alt="Tom Yum King Prawn" loading="lazy" decoding="async"></div><figcaption>Tom Yum King Prawn</figcaption></figure>
+    <figure class="gallery-item"><div class="mk-photo"><img src="images/Green Mango Salad with Deep Fried Barramundi Fish Fillet.jpg" alt="Green Mango Salad with Deep Fried Barramundi Fish Fillet" loading="lazy" decoding="async"></div><figcaption>Green Mango Salad with Deep Fried Barramundi Fish Fillet</figcaption></figure>
+    <figure class="gallery-item"><div class="mk-photo"><img src="images/Cashew Nut Sauce.jpg" alt="Cashew Nut Sauce" loading="lazy" decoding="async"></div><figcaption>Cashew Nut Sauce</figcaption></figure>
+  </div>
+  <div class="mk-menus"><a class="im-button im-button-dark-outline" href="Full Menu 2026.pdf" target="_blank">More photos</a></div>
+</div></section>
 
-          <div class="function-room-copy">
-            <span class="pill">Host Your Event</span>
-            <h2>Function room available</h2>
-            <p>Planning a birthday, company meeting, private dinner or special celebration? Our function room can be arranged for seated dining, group meals, meetings and private events.</p>
-            <p>Email us with your guest numbers, preferred date and food requirements so we can help prepare the right setup for your event.</p>
+<section class="mk-quote mk-edge"><div class="wrap"><h2>“Inspired by the heart of <span class="gold">Thai authentic food</span>. Built on the principle that food tastes better when shared.”</h2></div></section>
 
-            <ul class="function-list">
-              <li>Birthday Parties</li>
-              <li>Corporate Meetings</li>
-              <li>Private Dining</li>
-              <li>Family Celebrations</li>
-              <li>Group Bookings</li>
-              <li>Tailored Catering</li>
-            </ul>
+<section class="mk-more" id="more-at-markos" aria-labelledby="more-title"><div class="wrap">
+  <div class="mk-head"><h2 id="more-title">Bring your people. We’ll bring the flavour.</h2><p>From special occasions to a shared meal on your Sydney itinerary, let’s make a plan together.</p></div>
+  <div class="mk-cards">
+    <a href="catering/"><img src="service-images/pad-thai.jpg" width="1600" height="1066" alt="King prawn pad Thai at Marko’s" loading="lazy" decoding="async"><div><h3>Good food. Great gatherings.</h3><p>Thai flavours for office events, celebrations and the people you bring together.</p><strong>Explore catering</strong></div></a>
+    <a href="group-tours/"><img src="service-images/dining-room.jpg" width="1600" height="1066" alt="Marko’s dining room prepared for group dining" loading="lazy" decoding="async"><div><h3>A Sydney stop. A table together.</h3><p>Make Marko’s part of your group’s Sydney day with a Thai meal in Darlinghurst.</p><strong>Explore group tours</strong></div></a>
+    <a class="mk-wide" href="../15f-rooftop/"><img src="../15f-rooftop/assets/rooftop-social.jpg" width="1672" height="941" alt="Rooftop cocktail gathering styling concept" loading="lazy" decoding="async"><div><p class="mk-soon">15F Rooftop, coming soon</p><h3>A little closer to the sky.</h3><p>Drinks, shared snacks and private celebrations. Explore our new rooftop lounge and proposed packages from A$69 per person.</p><strong>Discover Marko’s 15F Rooftop</strong></div></a>
+  </div>
+</div></section>
 
-            <div class="hero-actions" style="margin-top:28px">
-  <a class="btn primary" href="mailto:arthawut.l@australian.co.th?subject=Function%20Room%20Enquiry">
-    Email Function Room Enquiry
-  </a>
+<section class="mk-function" id="function-room" aria-labelledby="function-title"><div class="wrap">
+  <div class="mk-function-top">
+    <div class="mk-photo"><img src="images/function-room/gu-20229.jpg" alt="Marko’s Restaurant function room set for dining" loading="lazy" decoding="async"></div>
+    <div>
+      <h2 id="function-title">Private events, parties and group bookings</h2>
+      <p style="margin-top:20px">Planning a birthday, company meeting, private dinner or special celebration? Our function room can be arranged for seated dining, group meals, meetings and private events, with Thai catering options.</p>
+      <p>Email us with your guest numbers, preferred date and food requirements so we can help prepare the right setup for your event.</p>
+      <ul class="mk-ticks"><li>Birthday parties</li><li>Corporate meetings</li><li>Private dining</li><li>Family celebrations</li><li>Group bookings</li><li>Tailored catering</li></ul>
+      <div class="im-actions"><a class="im-button" href="mailto:arthawut.l@australian.co.th?subject=Function%20Room%20Enquiry">Email a function enquiry</a><a class="im-button im-button-dark-outline" href="tel:+61293318325">Call 02 9331 8325</a></div>
+    </div>
+  </div>
+  <div class="mk-tour" id="walk-through"><a href="floor-plan/" tabindex="-1" aria-hidden="true"><img src="floor-plan/preview.jpg" width="1500" height="1000" alt="" loading="lazy" decoding="async"></a><div><h3>See our rooms before you visit</h3><p>Look down on the whole floor, walk through the dining room and function room, or try a layout for your party or wedding.</p><div class="im-actions"><a class="im-button" href="floor-plan/#walk">Walk through our rooms</a><a class="im-button im-button-dark-outline" href="floor-plan/#events">See event layouts</a></div></div></div>
+  <div class="mk-rooms" role="group" aria-label="Function room gallery">
+    <div class="mk-photo"><img src="images/function-room/gu-20228.jpg" alt="Long table setup at Marko’s function room" loading="lazy" decoding="async"></div>
+    <div class="mk-photo"><img src="images/function-room/gu-20232.jpg" alt="Restaurant dining area for events" loading="lazy" decoding="async"></div>
+    <div class="mk-photo"><img src="images/function-room/gu-20390.jpg" alt="Guests dining at Marko’s Restaurant" loading="lazy" decoding="async"></div>
+    <div class="mk-photo"><img src="images/function-room/gu-20210.jpg" alt="Function room event space" loading="lazy" decoding="async"></div>
+    <div class="mk-photo"><img src="images/function-room/gu-20489.jpg" alt="Private dining setup" loading="lazy" decoding="async"></div>
+    <div class="mk-photo"><img src="images/function-room/gu-20404.jpg" alt="Customer birthday party" loading="lazy" decoding="async"></div>
+    <div class="mk-photo"><img src="images/function-room/gu-20245.jpg" alt="Dining room and function area" loading="lazy" decoding="async"></div>
+    <div class="mk-photo"><img src="images/function-room/gu-20244.jpg" alt="Marko’s function room seating" loading="lazy" decoding="async"></div>
+  </div>
+</div></section>
 
-  <a href="tel:+61293318325"
-     style="align-self:center;font-weight:700;text-decoration:underline;color:var(--blue);">
-    Or call +61 2 9331 8325
-  </a>
-</div>
-          </div>
-        </div>
+<section class="mk-find" id="contact" aria-labelledby="visit-title"><div class="wrap">
+  <figure><div class="mk-photo"><img src="images/markos-hyde-park-plaza-exterior.jpg" width="1600" height="1062" loading="lazy" decoding="async" alt="Exterior of Sydney Hyde Park Plaza with Marko’s Restaurant shown at street level"></div><figcaption>Find Marko’s on the ground floor of Sydney Hyde Park Plaza, right beside Hyde Park.</figcaption></figure>
+  <div>
+    <h2 id="visit-title">Find us in Darlinghurst</h2>
+    <address><strong>Sydney Hyde Park Plaza Hotel</strong><br>Ground floor, 38 College Street<br>Darlinghurst NSW 2010</address>
+    <dl class="mk-reach"><dt>Open every day</dt><dd><span>7:00 AM – 3:00 PM</span> and <span>5:00 PM – 10:00 PM</span></dd><dt>Call our team</dt><dd><a href="tel:+61293318325">02 9331 8325</a></dd><dt>Bookings</dt><dd><a href="mailto:arthawut.l@australian.co.th">arthawut.l@australian.co.th</a></dd></dl>
+    <div class="im-actions"><a class="im-button" href="https://www.google.com/maps/search/?api=1&amp;query=38+College+Street+Darlinghurst+NSW+2010" target="_blank" rel="noopener">Get directions</a><a class="im-button im-button-dark-outline" href="mailto:arthawut.l@australian.co.th?subject=Table%20Booking%20Enquiry">Email us to book</a></div>
+  </div>
+</div></section>
 
-        <div class="function-tour" id="walk-through">
-          <a href="floor-plan/" tabindex="-1" aria-hidden="true"><img src="floor-plan/preview.jpg" width="1500" height="1000" alt="" loading="lazy" decoding="async"></a>
-          <div class="function-tour-copy">
-            <span class="pill">Explore in 3D</span>
-            <h3>See our rooms before you visit</h3>
-            <p>Look down on the whole floor, walk through the dining room and function room, or try a layout for your party or wedding.</p>
-            <div class="im-actions"><a class="btn primary" href="floor-plan/#walk">Walk through our rooms</a><a class="btn ghost" href="floor-plan/#events">See event layouts</a></div>
-          </div>
-        </div>
-
-        <div class="function-gallery" aria-label="Function room gallery">
-          <img src="images/function-room/gu-20228.jpg" alt="Long table setup at Marko's function room" loading="lazy" decoding="async">
-          <img src="images/function-room/gu-20232.jpg" alt="Restaurant dining area for events" loading="lazy" decoding="async">
-          <img src="images/function-room/gu-20390.jpg" alt="Guests dining at Marko's Restaurant" loading="lazy" decoding="async">
-          <img src="images/function-room/gu-20210.jpg" alt="Function room event space" loading="lazy" decoding="async">
-          <img src="images/function-room/gu-20489.jpg" alt="Private dining setup" loading="lazy" decoding="async">
-          <img src="images/function-room/gu-20404.jpg" alt="Customer Birthday Party" loading="lazy" decoding="async">
-          <img src="images/function-room/gu-20245.jpg" alt="Dining room and function area" loading="lazy" decoding="async">
-          <img src="images/function-room/gu-20244.jpg" alt="Marko's function room seating" loading="lazy" decoding="async">
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="mk-visit" aria-labelledby="visit-title">
-      <div class="wrap">
-        <div class="mk-visit-heading">
-          <div><p class="mk-visit-eyebrow">VISIT MARKO’S</p><h2 id="visit-title">Find us in Darlinghurst.</h2></div>
-          <p class="mk-visit-intro">Thai flavours, warm welcomes.<br> Right beside Hyde Park.</p>
-        </div>
-        <div class="mk-visit-grid">
-          <figure class="mk-visit-photo">
-            <img src="images/markos-hyde-park-plaza-exterior.jpg" width="851" height="565" loading="lazy" decoding="async" alt="Exterior of Sydney Hyde Park Plaza with Marko’s Restaurant shown at street level">
-            <figcaption><svg class="mk-visit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Find Marko’s on the ground floor of Sydney Hyde Park Plaza.</span></figcaption>
-          </figure>
-          <div class="mk-visit-details">
-            <h3>Your table is waiting.</h3>
-            <address class="mk-visit-address"><strong>Sydney Hyde Park Plaza Hotel</strong><br>Ground floor, 38 College Street<br>Darlinghurst NSW 2010</address>
-            <div class="mk-visit-contact-list">
-              <div class="mk-visit-contact-row"><svg class="mk-visit-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><div><strong>Open every day</strong><span>7:00 AM – 3:00 PM &amp; 5:00 PM – 10:00 PM</span></div></div>
-              <div class="mk-visit-contact-row"><svg class="mk-visit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 4 1 1 5-3 2c2 4 3 5 7 7l2-3 5 1 1 4c0 1-2 2-3 2C10 21 3 14 2 5c0-1 2-2 3-2Z"/></svg><div><strong>Call our team</strong><a class="mk-visit-phone" href="tel:+61293318325">02 9331 8325</a></div></div>
-              <div class="mk-visit-contact-row"><svg class="mk-visit-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><div><strong>Bookings &amp; enquiries</strong><a href="mailto:arthawut.l@australian.co.th">arthawut.l@australian.co.th</a></div></div>
-            </div>
-            <div class="mk-visit-actions">
-              <a class="mk-visit-action" href="https://www.google.com/maps/search/?api=1&amp;query=38+College+Street+Darlinghurst+NSW+2010" target="_blank" rel="noopener">Get directions </a>
-              <a class="mk-visit-action mk-visit-action-secondary" href="mailto:arthawut.l@australian.co.th?subject=Table%20Booking%20Enquiry">Email us to book </a>
-            </div>
-          </div>
-        </div>
-        <p class="mk-visit-welcome"><span aria-hidden="true">✦</span>Good food. Good company. See you at Marko’s.</p>
-      </div>
-    </section>
-
-
-
-</main><footer class="im-footer"><div class="im-footer-top"><div><a class="im-footer-brand" href="../">Marko’s</a><p>Good food. Good company.<br>Your kind of moment.</p></div><div><p class="im-footer-label">COME TOGETHER IN DARLINGHURST</p><address>38 College Street<br>Darlinghurst NSW 2010</address><a href="tel:+61293318325">02 9331 8325</a><a href="mailto:arthawut.l@australian.co.th">Email the Marko’s team</a><div class="im-social-links" aria-label="Follow Marko’s"><a href="https://www.facebook.com/MarkoSydney" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/marko_restaurant/" target="_blank" rel="noopener">Instagram</a></div></div><nav aria-label="Explore Marko’s"><a href="../restaurant/">Restaurant</a><a href="../hot-pot/">Zaab Hot Pot</a><a href="../arai-waan-waan/">Arai Waan Waan</a><a href="../15f-rooftop/">15F Rooftop</a><a href="../restaurant/catering/">Catering</a><a href="../restaurant/group-tours/">Group tours</a><a href="../restaurant/floor-plan/">Floor plan</a><a href="../restaurant/wheel-of-meal/">Let the wheel decide</a><a href="https://massagecentre.com.au/" target="_blank" rel="noopener noreferrer" aria-label="Massage Centre (opens in a new tab)">Massage Centre</a></nav></div><div class="im-footer-bottom"><span>© <span id="year">2026</span> Marko’s</span><span>DARLINGHURST · SYDNEY</span><a href="#top">Back to top</a></div></footer><div class="im-mobile-book" aria-label="Quick booking"><a href="mailto:arthawut.l@australian.co.th?subject=Table%20Booking%20Enquiry">Email us to book</a><a href="tel:+61293318325">Call Marko’s</a></div><script src="immersive-walk.js?v=20261224-1" defer></script>
+</main><footer class="im-footer"><div class="im-footer-top"><div><a class="im-footer-brand" href="../">Marko’s</a><p>Good food. Good company.<br>Your kind of moment.</p></div><div><p class="im-footer-label">Come together in Darlinghurst</p><address>38 College Street<br>Darlinghurst NSW 2010</address><a href="tel:+61293318325">02 9331 8325</a><a href="mailto:arthawut.l@australian.co.th">Email the Marko’s team</a><div class="im-social-links" aria-label="Follow Marko’s"><a href="https://www.facebook.com/MarkoSydney" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/marko_restaurant/" target="_blank" rel="noopener">Instagram</a></div></div><nav aria-label="Explore Marko’s"><a href="../restaurant/">Restaurant</a><a href="../hot-pot/">Zaab Hot Pot</a><a href="../arai-waan-waan/">Arai Waan Waan</a><a href="../15f-rooftop/">15F Rooftop</a><a href="../restaurant/catering/">Catering</a><a href="../restaurant/group-tours/">Group tours</a><a href="../restaurant/floor-plan/">Floor plan</a><a href="../restaurant/wheel-of-meal/">Let the wheel decide</a><a href="https://massagecentre.com.au/" target="_blank" rel="noopener noreferrer" aria-label="Massage Centre (opens in a new tab)">Massage Centre</a></nav></div><div class="im-footer-bottom"><span>© <span id="year">2026</span> Marko’s</span><span>DARLINGHURST · SYDNEY</span><a href="#top">Back to top</a></div></footer><div class="im-mobile-book" aria-label="Quick booking"><a href="mailto:arthawut.l@australian.co.th?subject=Table%20Booking%20Enquiry">Email us to book</a><a href="tel:+61293318325">Call Marko’s</a></div><script src="immersive-walk.js?v=20261230-1" defer></script>
 </body></html>

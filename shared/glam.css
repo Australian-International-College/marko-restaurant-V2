@@ -1,0 +1,128 @@
+/* Marko's look: midnight blue and gold, from Thai Benjarong porcelain, with white, calm sections below.
+   Plain, calm backgrounds, so the food and the rooms are what people see. Loaded after immersive.css. */
+body.mk-glam{
+  --night:#070d28;--cobalt:#2449bd;--cobalt-deep:#16307f;--porcelain:#f1f5fe;--line:#d7e0f6;
+  --brass:#e9b949;--brass-light:#ffdc8a;--chilli:#d8262f;--ink:#131b3d;--muted:#4d5880;
+  --ivory:#fff7e6;--foil:linear-gradient(100deg,#d39a3a,#fbeab9 32%,#dca84b 58%,#f8e2a4 82%,#cf9536);
+  --display:Chonburi,Georgia,serif;--text:Anuphan,Arial,sans-serif;
+  --im-serif:var(--display);--im-sans:var(--text);--im-ink:var(--ink);--im-paper:#fff;
+  background:#fff;color:var(--ink);font-family:var(--text)}
+html:has(.mk-glam){scroll-padding-top:92px;background:#fff}
+.mk-glam :is(h1,h2,h3){font-family:var(--display)!important;font-weight:400!important;letter-spacing:-.012em!important;text-wrap:balance;font-synthesis:none}
+.mk-glam em{font-family:inherit;font-style:normal}
+.mk-glam p{text-wrap:pretty}
+.mk-glam :focus-visible{outline-color:var(--brass)}
+
+/* Buttons */
+.mk-glam .im-button{min-height:52px;padding:13px 28px;font:600 16px/1.3 var(--text);background:var(--brass);border:2px solid var(--brass);color:var(--night);transition:background .2s,border-color .2s,color .2s,transform .2s}
+.mk-glam .im-button:hover{background:var(--brass-light);border-color:var(--brass-light);transform:translateY(-2px)}
+.mk-glam .im-button:active{transform:none}
+.mk-glam .im-button-outline{background:transparent;border-color:#ffffff80;color:#fff;backdrop-filter:none}
+.mk-glam .im-button-outline:hover{background:#fff;border-color:#fff;color:var(--night)}
+.mk-glam .im-button-dark-outline{background:transparent;border-color:var(--cobalt);color:var(--cobalt-deep)}
+.mk-glam .im-button-dark-outline:hover{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+
+/* Top bars: the family bar slides away once people scroll, so the page keeps the screen */
+.mk-glam .im-experiences{background:#050a1f;border:0;border-bottom:1px solid #e2b0522e;backdrop-filter:none;height:44px;transition:transform .3s}
+.mk-glam .im-family{font:400 20px/1 var(--display);letter-spacing:0}
+.mk-glam .im-service{font:400 14px/1.1 var(--text);color:#e9e4d8}
+.mk-glam .im-service small{font-weight:600;color:var(--brass-light);opacity:1}
+.mk-glam .im-service-restaurant[aria-current=page]{background:none;box-shadow:inset 0 0 0 1px #e2b052;color:var(--brass-light)}
+.mk-glam .im-header{top:44px;min-height:0;height:76px;padding:0 4.2vw;border:0;background:linear-gradient(var(--night),#070d2800);transition:transform .3s,box-shadow .3s}
+.im-scrolled .mk-glam .im-experiences{transform:translateY(-100%)}
+.im-scrolled .mk-glam .im-header{transform:translateY(-44px);background:var(--night);backdrop-filter:none;padding-top:0;padding-bottom:0;box-shadow:inset 0 -1px #e2b05266,0 8px 30px #0b164040}
+.mk-glam .im-brand>span{font:400 23px/1.1 var(--display);letter-spacing:0;color:var(--ivory)}
+.mk-glam .im-brand small{display:none}
+.mk-glam .im-brand-logo{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 2px var(--night),0 0 0 3px #e2b052}
+.mk-glam .im-navigation{font:400 16px/1.3 var(--text);gap:26px;color:var(--ivory)}
+.mk-glam .im-navigation>a:not(.im-header-cta):hover{color:var(--brass-light)}
+.mk-glam .im-navigation .im-header-cta{background:none;box-shadow:inset 0 0 0 1px #e2b052;color:var(--brass-light);font:600 15px/1.3 var(--text);padding:12px 22px}
+.mk-glam .im-navigation .im-header-cta:hover{background:var(--foil);color:var(--night)}
+.mk-glam .im-menu-toggle{font:600 15px/1.2 var(--text);min-height:44px;cursor:pointer}
+
+/* Gold leaf lettering, and a hanging row of gold krajang petals below the dark sections */
+.mk-foil{background:var(--foil);background-clip:text;-webkit-background-clip:text;color:transparent!important;padding-bottom:.14em;margin-bottom:-.14em}
+@media(forced-colors:active){.mk-foil{color:CanvasText!important}}
+.mk-edge{position:relative}
+.mk-edge::after{content:'';position:absolute;z-index:1;left:0;right:0;top:calc(100% - 2px);height:31px;pointer-events:none;background:url(gold-edge.svg) 50% 0/48px 32px repeat-x}
+
+/* Footer */
+.mk-glam .im-footer{background:var(--night);font-family:var(--text);padding-top:84px}
+.mk-glam .im-footer-brand{font:400 58px/1 var(--display);letter-spacing:0}
+.mk-glam .im-footer p{color:#cfd9f7}
+.mk-glam .im-footer .im-footer-label{color:var(--brass-light);font-size:16px;letter-spacing:0;text-transform:none}
+.mk-glam .im-footer a:hover{color:var(--brass-light)}
+.mk-glam .im-footer-bottom{font-size:14px;letter-spacing:0}
+
+/* Welcome page */
+.mk-welcome #main{padding-top:120px;background:linear-gradient(var(--night) 0 430px,#fff 0)}
+.mk-welcome .im-experiences-section{padding:0 0 90px!important}
+.mk-welcome .im-section-heading{position:relative;overflow:hidden;background:radial-gradient(70% 90% at 50% 40%,#1d3a96,#101f59 48%,var(--night) 88%);color:#fff;text-align:center;padding:52px 6vw 190px;margin:0;max-width:none}
+.mk-welcome #main .im-section-heading .im-eyebrow{font:600 17px/1.5 var(--text);letter-spacing:0;text-transform:none;color:var(--brass-light);margin:0 0 14px}
+.mk-welcome .im-section-heading h1{font-size:clamp(40px,5.4vw,84px)!important;line-height:1.12;color:#fff;margin:0 0 18px}
+.mk-welcome .im-section-heading::before{content:'';position:absolute;left:50%;top:42%;width:max(88vw,1120px);aspect-ratio:1;transform:translate(-50%,-50%);background:linear-gradient(90deg,#d9a03f,#8a5a17 50%,#d9a03f);opacity:.5;-webkit-mask:url(plate-gold.svg) center/100% no-repeat;mask:url(plate-gold.svg) center/100% no-repeat}
+.mk-welcome .im-section-heading>*{position:relative}
+.mk-welcome .im-section-heading h1 em{display:block}
+.mk-welcome #main .im-section-heading>p:last-child{font-size:19px;color:#dfe7ff;margin:0}
+.mk-welcome .im-experience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;width:min(1280px,100% - 48px);margin:-140px auto 0;position:relative;z-index:2}
+.mk-welcome .im-experience-panel{position:relative;display:flex;flex-direction:column;height:auto;min-height:0;border-radius:26px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 18px 50px #0b16402e;transition:transform .3s,box-shadow .3s}
+.mk-welcome .im-experience-panel:hover{transform:translateY(-6px);box-shadow:0 26px 60px #0b164040}
+.mk-welcome .im-panel-shade{display:none}
+.mk-welcome .im-panel-photo{position:static;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transform:none}
+.mk-welcome .im-panel-copy{position:relative;inset:auto;display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:50px 28px 28px!important;margin:0;max-width:none;width:auto;color:inherit}
+.mk-welcome .im-panel-logo{position:absolute;top:-38px;left:26px;width:76px;height:76px;margin:0;border-radius:50%;border:4px solid #fff;background:#fff;object-fit:contain;box-shadow:0 6px 18px #0b164026}
+.mk-welcome #main .im-panel-copy .im-eyebrow{font:600 15px/1.4 var(--text);letter-spacing:0;text-transform:none;color:var(--chilli);margin:0 0 6px}
+.mk-welcome .im-panel-copy h3{font-size:27px!important;line-height:1.2;color:var(--ink)!important;margin:0 0 10px}
+.mk-welcome #main .im-panel-copy p:not(.im-eyebrow){font-size:16px;line-height:1.6;color:var(--muted);margin:0 0 20px}
+.mk-welcome .im-panel-link{margin-top:auto;font:600 16px/1.4 var(--text);color:var(--cobalt);border:0;padding:0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.mk-welcome .im-panel-link small{font-size:14px;color:var(--muted);margin-left:8px}
+.mk-welcome :is(.im-panel-restaurant,.im-panel-massage){grid-column:1/-1;flex-direction:row;min-height:430px}
+.mk-welcome :is(.im-panel-restaurant,.im-panel-massage) .im-panel-photo{position:absolute;inset:0 auto 0 0;width:58%;height:100%;aspect-ratio:auto;object-position:50% 55%}
+.mk-welcome .im-panel-massage{min-height:330px}
+.mk-welcome :is(.im-panel-restaurant,.im-panel-massage) .im-panel-copy{justify-content:center;padding:40px 44px!important;margin-left:58%}
+.mk-welcome :is(.im-panel-restaurant,.im-panel-massage) .im-panel-link{margin-top:8px}
+.mk-welcome .im-panel-restaurant .im-panel-logo{position:static;width:112px;height:112px;margin:0 0 18px;border:0;box-shadow:none}
+.mk-welcome .im-panel-restaurant h3{font-size:clamp(32px,3.2vw,46px)!important}
+.mk-welcome .im-panel-restaurant .im-panel-link{background:var(--brass);color:var(--night);padding:14px 26px;border-radius:40px;text-decoration:none}
+.mk-welcome .im-panel-massage .im-panel-logo{position:static;width:130px;height:auto;border:0;border-radius:0;box-shadow:none;margin:0 0 10px}
+.mk-welcome .im-gather{background:var(--porcelain);color:var(--ink);padding:84px 6vw 96px;margin:0;width:auto;max-width:none;text-align:center}
+.mk-welcome #main .im-gather .im-eyebrow{font:600 17px/1.5 var(--text);letter-spacing:0;text-transform:none;color:var(--cobalt)}
+.mk-welcome .im-gather h2{font-size:clamp(36px,4.4vw,64px);line-height:1.15;color:var(--ink)}
+.mk-welcome .im-gather h2 em{color:var(--cobalt)}
+.mk-welcome .im-gather .im-actions{justify-content:center}
+
+@media(min-width:1001px) and (max-width:1240px){.mk-glam .im-navigation{gap:18px;font-size:14px}.mk-glam .im-brand>span{font-size:20px}}
+@media(min-width:1001px){.mk-glam .im-navigation{overflow:visible}}
+@media(min-width:1001px) and (max-width:1130px){.mk-glam .im-navigation{gap:14px}.mk-glam .im-brand{gap:10px}.mk-glam .im-brand>span{font-size:17px}.mk-glam .im-brand-logo{width:44px;height:44px}.mk-glam .im-navigation .im-header-cta{font-size:14px;padding:11px 16px}}
+@media(max-width:1000px){
+  .mk-glam .im-navigation{background:var(--night);border-top:1px solid #ffffff25;gap:0;max-height:calc(100svh - 120px)}
+  .mk-glam .im-navigation>a{font-size:18px;padding:13px 4px}
+  .mk-glam .im-navigation .im-header-cta{font-size:17px}
+  .mk-glam .im-menu-open.im-header{background:var(--night)}
+  .mk-welcome .im-experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mk-welcome .im-panel-rooftop{grid-column:1/-1}
+  .mk-welcome .im-panel-rooftop .im-panel-photo{aspect-ratio:2/1}
+}
+@media(max-width:700px){
+  html:has(.mk-glam){scroll-padding-top:76px}
+  .mk-glam .im-experiences{height:46px;padding:0;display:block}
+  .mk-glam .im-family{display:none}
+  .mk-glam .im-experiences nav{display:flex;height:46px;margin:0;gap:4px;padding:0 12px;overflow-x:auto;scrollbar-width:none;align-items:center}
+  .mk-glam .im-experiences nav::-webkit-scrollbar{display:none}
+  .mk-glam .im-service{flex:none;min-height:36px;height:36px;padding:0 13px;border-radius:30px;font-size:14px;white-space:nowrap}
+  .mk-glam .im-header{top:46px;height:64px;min-height:0;padding:0 16px!important}
+  .im-scrolled .mk-glam .im-header{transform:translateY(-46px)}
+  .mk-glam .im-brand>span{font-size:clamp(15px,4.6vw,19px);white-space:nowrap}
+  .mk-glam .im-brand{gap:8px;min-width:0}
+  .mk-glam .im-menu-toggle{padding-inline:14px}
+  .mk-glam .im-brand-logo{width:44px;height:44px}
+  .mk-welcome #main{padding-top:110px}
+  .mk-welcome .im-section-heading{padding:34px 22px 170px}
+  .mk-welcome .im-experience-grid{grid-template-columns:minmax(0,1fr);width:calc(100% - 32px);gap:20px}
+  .mk-welcome :is(.im-panel-restaurant,.im-panel-massage){flex-direction:column}
+  .mk-welcome :is(.im-panel-restaurant,.im-panel-massage) .im-panel-photo{position:static;width:100%;height:auto;aspect-ratio:4/3}
+  .mk-welcome :is(.im-panel-restaurant,.im-panel-massage) .im-panel-copy{padding:26px 24px 28px!important;margin-left:0}
+  .mk-welcome .im-panel-restaurant .im-panel-logo{width:88px;height:88px;margin-bottom:12px}
+}
+@media(max-width:350px){.mk-glam .im-brand-logo{display:none}}
+@media(prefers-reduced-motion:reduce){.mk-glam :is(.im-experiences,.im-header,.im-button,.im-experience-panel){transition:none}}
